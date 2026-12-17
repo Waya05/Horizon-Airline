@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon Airline - Book</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* --- MODAL FIX --- */
+.modal {
+    display: none; 
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 10000; /* Pinaka-ibabaw */
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 380px;
+    text-align: center;
+    color: #333;
+}
+
+.ticket-area {
+    border: 2px dashed #444;
+    padding: 15px;
+    background: #fafafa;
+    text-align: left;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 20px;
+}
+
+#qrcode {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+/* --- BUTTON HIGHLIGHT FIX --- */
+.active-book-tab {
+    background-color: #00c3ff !important;
+    color: white !important;
+}
+
+.booking-tabs button {
+    cursor: pointer;
+    transition: 0.3s;
+}
+</style>
+</head>
+<body>
+    <!-- ================= HEADER ================= -->
+<header>
+    <div class="left-section">
+
+        <div class="logo">
+            <a href="#">
+                <img src="logo-removebg-preview.png" alt="Horizon Logo">
+            </a>
+        </div>
+
+        <nav>
+            <a href="Home.html">Home</a>
+            <a href="Explore.html">Explore</a>
+            <a href="About.html">About</a>
+            <a href="Book.html">Book</a>
+            <a href="Contact.html">Contact</a>
+        </nav>
+
+    </div>
+
+    <div class="right-section">
+
+        <div class="search-box">
+            <input type="text" placeholder="Search...">
+            <button>🔍</button>
+        </div>
+
+        <div class="auth-box">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="login.html" class="signup-btn">Sign Up</a>
+        </div>
+
+       
+
+    </div>
+</header>
+
+<section class="book-page">
+    <div class="booking-tabs">
+        <button id="flightTab" class="book-tab-btn active-book-tab" onclick="showBooking('flight')">✈ Flights</button>
+        <button id="hotelTab" class="book-tab-btn" onclick="showBooking('hotel')">🏨 Hotels</button>
+    </div>
+
+    <!-- FLIGHT FORM -->
+    <div id="flightBooking" class="booking-card">
+        <h2>Flight Booking</h2>
+        <div class="booking-grid">
+            <div class="booking-field"><label>From</label><input type="text" id="fFrom" placeholder="City"></div>
+            <div class="booking-field"><label>To</label><input type="text" id="fTo" placeholder="City"></div>
+            <div class="booking-field"><label>Departure</label><input type="date" id="fDep"></div>
+            <div class="booking-field">
+                <label>Passengers</label>
+                <select id="fPass"><option>1 Adult</option><option>2 Adults</option></select>
+            </div>
+            <div class="booking-field">
+                <label>Class</label>
+                <select id="fClass"><option>Economy</option><option>Business</option></select>
+            </div>
+        </div>
+        <button class="booking-action-btn" onclick="validateFlight()">BUY TICKET</button>
+    </div>
+
+    <!-- HOTEL FORM -->
+    <div id="hotelBooking" class="booking-card" style="display:none;">
+        <h2>Hotel Booking</h2>
+        <div class="booking-grid">
+            <div class="booking-field"><label>Hotel Name</label><input type="text" id="hName" placeholder="Hotel name"></div>
+            <div class="booking-field"><label>Check-In</label><input type="date" id="hIn"></div>
+            <div class="booking-field">
+                <label>Guests</label>
+                <select id="hGuest"><option>2 Guests</option><option>4 Guests</option></select>
+            </div>
+        </div>
+        <button class="booking-action-btn" onclick="validateHotel()">BOOK HOTEL</button>
+    </div>
+</section>
+
+<!-- THE RECEIPT MODAL -->
+<div id="receiptModal" class="modal">
+    <div class="modal-content">
+        <div id="captureArea" style="background: white; padding: 10px;">
+            <h2 style="margin-bottom:15px;">HORIZON RECEIPT</h2>
+            <div class="ticket-area">
+                <pre id="receiptText" style="white-space: pre-wrap; font-size: 13px;"></pre>
+            </div>
+            <div id="qrcode"></div>
+        </div>
+        <div style="display:flex; gap:10px;">
+            <button onclick="downloadReceipt()" style="flex:1; padding:10px; background:#4d9866; color:white; border:none; border-radius:8px; cursor:pointer;">Download PNG</button>
+            <button onclick="closeReceipt()" style="flex:1; padding:10px; background:#dc3545; color:white; border:none; border-radius:8px; cursor:pointer;">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- LIBRARIES (Dapat laging nandito ito) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+// TAB SWITCHING & HIGHLIGHT FIX
+function showBooking(type) {
+    const fTab = document.getElementById('flightTab');
+    const hTab = document.getElementById('hotelTab');
+    const fForm = document.getElementById('flightBooking');
+    const hForm = document.getElementById('hotelBooking');
+
+    if(type === 'flight') {
+        fForm.style.display = 'block';
+        hForm.style.display = 'none';
+        fTab.classList.add('active-book-tab');
+        hTab.classList.remove('active-book-tab');
+    } else {
+        fForm.style.display = 'none';
+        hForm.style.display = 'block';
+        hTab.classList.add('active-book-tab');
+        fTab.classList.remove('active-book-tab');
+    }
+}
+
+// VALIDATION FOR FLIGHT
+function validateFlight() {
+    const from = document.getElementById('fFrom').value;
+    const to = document.getElementById('fTo').value;
+    const date = document.getElementById('fDep').value;
+
+    if(from === "" || to === "" || date === "") {
+        alert("Paki-fill up lahat ng fields sa Flight Booking!");
+    } else {
+        const id = "FL-" + Math.floor(Math.random()*999999);
+        const pass = document.getElementById('fPass').value;
+        const cls = document.getElementById('fClass').value;
+        const text = `ID: ${id}\nFROM: ${from}\nTO: ${to}\nDATE: ${date}\nPASS: ${pass}\nCLASS: ${cls}\nSTATUS: CONFIRMED`;
+        generateReceipt(text);
+    }
+}
+
+// VALIDATION FOR HOTEL
+function validateHotel() {
+    const hotel = document.getElementById('hName').value;
+    const checkin = document.getElementById('hIn').value;
+
+    if(hotel === "" || checkin === "") {
+        alert("Paki-fill up ang Hotel Name at Check-in Date!");
+    } else {
+        const id = "HT-" + Math.floor(Math.random()*999999);
+        const guest = document.getElementById('hGuest').value;
+        const text = `ID: ${id}\nHOTEL: ${hotel}\nCHECK-IN: ${checkin}\nGUESTS: ${guest}\nSTATUS: CONFIRMED`;
+        generateReceipt(text);
+    }
+}
+
+function generateReceipt(text) {
+    document.getElementById("receiptText").innerText = text;
+    document.getElementById("qrcode").innerHTML = ""; // Clear old QR
+    
+    // Check if library is loaded
+    if(typeof QRCode === "undefined") {
+        alert("Library error: Please check your internet connection to load QR generator.");
+        return;
+    }
+
+    new QRCode(document.getElementById("qrcode"), {
+        text: text,
+        width: 120,
+        height: 120
+    });
+    
+    document.getElementById("receiptModal").style.display = "flex";
+}
+
+function closeReceipt() {
+    document.getElementById("receiptModal").style.display = "none";
+}
+
+function downloadReceipt() {
+    html2canvas(document.querySelector("#captureArea")).then(canvas => {
+        let link = document.createElement("a");
+        link.download = "Horizon-Booking-Receipt.png";
+        link.href = canvas.toDataURL();
+        link.click();
+    });
+}
+</script>
+<!-- ================= FOOTER ================= -->
+<footer>
+    <p>© 2026 Horizon Airline | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

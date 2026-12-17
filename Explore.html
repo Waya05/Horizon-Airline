@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Explore - Horizon Airlane</title>
+    <script src="Home.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        function toggleSettings() {
+            const sidebar = document.getElementById('settingsSidebar');
+            sidebar.classList.toggle('open');
+        }
+    </script>
+</head>
+<body>
+
+<header>
+    <div class="left-section">
+        <div class="logo">
+            <a href="#">
+                <img src="logo-removebg-preview.png" alt="Horizon Logo">
+            </a>
+        </div>
+
+        <nav>
+            <a href="Home.html">Home</a>
+            <a href="Explore.html">Explore</a>
+            <a href="About.html">About</a>
+            <a href="Book.html">Book</a>
+            <a href="Contact.html">Contact</a>
+        </nav>
+    </div>
+
+    <div class="right-section">
+        <div class="search-box">
+            <input type="text" placeholder="Search...">
+            <button>🔍</button>
+        </div>
+
+        <div class="auth-box">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="login.html" class="signup-btn">Sign Up</a>
+        </div>
+
+        
+</header>
+
+
+<!-- EXPLORE PAGE -->
+<section class="explore-page">
+
+    <!-- TOP BANNER -->
+    <div class="explore-banner">
+        <img src="https://i.pinimg.com/736x/dd/75/1e/dd751e83adc7782c4cc04da54994d837.jpg" alt="Explore Beautiful Places">
+        <div class="banner-overlay" style="text-align: center; margin-top: 50px;">
+    <h1>EXPLORE BEAUTIFUL PLACES</h1>
+</div>
+</div>
+    </div>
+
+   
+
+    <div class="explore-categories">
+    <button class="category-btn active" data-target="all">All</button>
+    <button class="category-btn" data-target="philippines">Philippines</button>
+    <button class="category-btn" data-target="top">Top Tours 🏝️</button>
+    <button class="category-btn" data-target="featured">Featured Tour ⛰️</button>
+    <button class="category-btn" data-target="love">You’ll Love to Visit 🌲</button>
+</div>
+    
+
+    <!-- DESTINATION CARDS -->
+    <!-- =========================
+     PHILIPPINES
+========================== -->
+<div class="explore-section" id="philippines">
+    <h2>Philippines</h2>
+
+    <div class="explore-cards">
+
+        <!-- CARD -->
+        <div class="explore-card">
+            <div class="card-image">
+                <img src="https://ik.imagekit.io/tvlk/dam/i/01kcpqm46bh2grd2ntjj23ma5z.jpeg">
+                <span class="price-tag">$1,500</span>
+            </div>
+            <div class="card-content">
+                <h3>Ilo-ilo</h3>
+                <p>Mar 1 - Mar 7</p>
+            </div>
+        </div>
+
+        <div class="explore-card">
+            <div class="card-image">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0f/6b/1b/e6/i-am-blessed-to-be-back.jpg">
+                <span class="price-tag hot">$2,250 🔥</span>
+            </div>
+            <div class="card-content">
+                <h3>Cebu City</h3>
+                <p>Mar 15 - Mar 21</p>
+            </div>
+        </div>
+
+        <div class="explore-card">
+            <div class="card-image">
+                <img src="https://static1.detourista.com/wp/wp-content/uploads/Unorganized/San-Pedro-Street-001.jpg">
+                <span class="price-tag">$1,950</span>
+            </div>
+            <div class="card-content">
+                <h3>Davao City</h3>
+                <p>Apr 1 - Apr 12</p>
+            </div>
+        </div>
+
+        <div class="explore-card">
+            <div class="card-image">
+                <img src="https://www.agoda.com/wp-content/uploads/2024/06/Cagayan-De-Oro-cover.jpg">
+                <span class="price-tag">$1,700</span>
+            </div>
+            <div class="card-content">
+                <h3>Cagayan de Oro</h3>
+                <p>Apr 10 - Apr 18</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =========================
+     TOP TOUR
+========================== -->
+<div class="explore-section" id="top">
+    <h2>Top Tour</h2>
+
+    <div class="explore-cards">
+
+        <div class="explore-card">
+            <div class="card-image">
+                <img src="https://i.pinimg.com/736x/af/7d/57/af7d573193eea4e524d08a4b29215d36.jpg">
+                <span class="price-tag">$1,850</span>
+            </div>
+            <div class="card-content">
+                <h3>Japan</h3>
+                <p>Jun 2 - Jun 9</p>
+            </div>
+        </div>
+
+        <div class="explore-card">
+            <div class="card-image">
+                <img src="https://i.pinimg.com/736x/2f/dc/7b/2fdc7bf6982b3029009a8a559a2c3fad.jpg">
+                <span class="price-tag">$2,100 🔥</span>
+            </div>
+            <div class="card-content">
+                <h3>Dubai</h3>
+                <p>May 5 - May 13 </p>
+            </div>
+        </div>
+
+        <div class="explore-card">
+            <div class="card-image">
+                <img src="https://i.pinimg.com/736x/13/b3/fd/13b3fdcddf22be590779af49edb0ae08.jpg">
+                <span class="price-tag">$1,850</span>
+            </div>
+            <div class="card-content">
+                <h3>Seoul</h3>
+                <p>Jun 2 - Jun 9</p>
+            </div>
+        </div>
+
+        <div class="explore-card">
+            <div class="card-image">
+                <img src="https://i.pinimg.com/736x/a0/7c/45/a07c454992c7ce9a2dd7bd2e60d23efd.jpg">
+                <span class="price-tag">$2,300</span>
+            </div>
+            <div class="card-content">
+                <h3>Australia</h3>
+                <p>Jul 10 - Jul 20</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =========================
+     FEATURED TOUR
+========================== -->
+<div class="explore-section" id="featured">
+    <h2>Featured Tour</h2>
+
+    <div class="explore-cards">
+
+        <div class="explore-card">
+            <div class="card-image">
+                <img src="https://i.pinimg.com/736x/0b/54/f8/0b54f88f6ca8a01e928338f5c12fe80f.jpg">
+                <span class="price-tag">$1,400</span>
+            </div>
+            <div class="card-content">
+                <h3>Palawan</h3>
+                <p>Aug 1 - Aug 7</p>
+            </div>
+        </div>
+
+        <div class="explore-card">
+            <div class="card-image">
+                <img src="https://i.pinimg.com/1200x/e3/ff/bd/e3ffbd3530a509842779d81356a932d1.jpg">
+                <span class="price-tag">$1,300 🔥</span>
+            </div>
+            <div class="card-content">
+                <h3>Boracay</h3>
+                <p>Sep 5 - Sep 10</p>
+            </div>
+        </div>
+
+        <div class="explore-card">
+            <div class="card-image">
+                <img src="https://i.pinimg.com/1200x/17/d5/56/17d556462b682f5bc654a45f978d9e2e.jpg">
+                <span class="price-tag">$1,200</span>
+            </div>
+            <div class="card-content">
+                <h3>Samal</h3>
+                <p>Oct 2 - Oct 6</p>
+            </div>
+        </div>
+
+        <div class="explore-card">
+            <div class="card-image">
+                <img src="https://i.pinimg.com/1200x/f1/92/94/f192949012afe615c342238b363624fa.jpg">
+                <span class="price-tag">$1,600</span>
+            </div>
+            <div class="card-content">
+                <h3>Siargao</h3>
+                <p>Nov 10 - Nov 15</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =========================
+     YOU’LL LOVE TO VISIT
+========================== -->
+<div class="explore-section" id="love">
+    <h2>You’ll Love to Visit</h2>
+
+    <div class="explore-cards">
+
+        <div class="explore-card">
+            <div class="card-image">
+                <img src="https://i.pinimg.com/1200x/1b/98/88/1b988822076454c4afc212c68d0a5884.jpg">
+                <span class="price-tag">$2,500</span>
+            </div>
+            <div class="card-content">
+                <h3>Paris</h3>
+                <p>Dec 1 - Dec 8</p>
+            </div>
+        </div>
+
+        <div class="explore-card">
+            <div class="card-image">
+                <img src="https://i.pinimg.com/736x/94/89/56/9489563afebd7bf38cb0729002a3b3ce.jpg">
+                <span class="price-tag">$2,200 🔥</span>
+            </div>
+            <div class="card-content">
+                <h3>Thailand</h3>
+                <p>Jan 5 - Jan 12</p>
+            </div>
+        </div>
+
+        <div class="explore-card">
+            <div class="card-image">
+                <img src="https://i.pinimg.com/736x/53/19/fd/5319fd7b80719f88011fd4924a54acac.jpg">
+                <span class="price-tag">$2,400</span>
+            </div>
+            <div class="card-content">
+                <h3>London</h3>
+                <p>Feb 10 - Feb 18</p>
+            </div>
+        </div>
+
+        <div class="explore-card">
+            <div class="card-image">
+                <img src="https://i.pinimg.com/1200x/74/30/0f/74300fb5b1ef93d0cabd7bc818c2908a.jpg">
+                <span class="price-tag">$2,600</span>
+            </div>
+            <div class="card-content">
+                <h3>New York</h3>
+                <p>Mar 1 - Mar 10</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</section>
+
+<footer>
+    <p>© 2025 Horizon Airlane. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
+

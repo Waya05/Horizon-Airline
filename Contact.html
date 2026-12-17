@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Horizon Airline</title>
+    <link rel="stylesheet" href="style.css">
+
+
+    
+
+    <script>
+        function toggleSettings() {
+            const sidebar = document.getElementById('settingsSidebar');
+            sidebar.classList.toggle('open');
+        }
+    </script>
+
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.querySelector(".contact-form");
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault(); // stop page refresh
+
+        // get the name value
+        const name = form.querySelector('input[type="text"]').value;
+
+        // simple popup message
+        alert("Thank you, " + name + "! 😊\nYour message has been sent successfully. We’ll get back to you soon.");
+
+        // optional: reset form after sending
+        form.reset();
+    });
+});
+</script>
+</head>
+<body>
+
+<header>
+   <div class="left-section">
+        <div class="logo">
+            <a href="#">
+                <img src="logo-removebg-preview.png" alt="Horizon Logo">
+            </a>
+        </div>
+
+        <nav>
+        <a href="Home.html">Home</a>
+        <a href="Explore.html">Explore</a>
+        <a href="About.html">About</a>
+        <a href="Book.html">Book</a>
+        <a href="Contact.html">Contact</a>
+        </nav>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right-section">
+
+        <!-- Search -->
+        <div class="search-box">
+            <input type="text" placeholder="Search...">
+            <button>🔍</button>
+        </div>
+
+        <!-- Login and Sign Up Box -->
+        <div class="auth-box">
+    <a href="login.html" class="login-btn">Login</a>
+<a href="login.html" class="signup-btn">Sign Up</a>
+</div>
+
+</header>
+
+
+
+<!-- CONTACT SECTION -->
+<section class="contact-page">
+
+    <!-- HERO -->
+    <div class="contact-hero">
+        <h1>Contact Us</h1>
+        <p>We are always here to help you with your next adventure.</p>
+    </div>
+
+    <!-- CONTACT CONTAINER -->
+    <div class="contact-container">
+
+        <!-- LEFT INFO -->
+        <div class="contact-info">
+
+            <h2>Always Here to Help You</h2>
+            <p>
+                Have questions about your travel plans? 
+                Contact our team anytime and we’ll help you quickly.
+            </p>
+
+            <div class="info-box">
+                <div class="info-icon">📍</div>
+                <div>
+                    <h3>Location</h3>
+                    <p>Airport, horizonairline, Mindanao 8000 </p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-icon">📞</div>
+                <div>
+                    <h3>Contact</h3>
+                    <p>(63) 259-585-0128</p>
+                    <p>(63) 259-555-0123</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-icon">✉️</div>
+                <div>
+                    <h3>Email</h3>
+                    <p>horizon.arline@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-icon">⏰</div>
+                <div>
+                    <h3>Hours</h3>
+                    <p>Mon - Friday : 9:00 AM - 8:00 PM</p>
+                    <p>Saturday : 10:30 AM - 6:00 PM</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT FORM -->
+        <div class="contact-form-box">
+
+            <h2>Ready To Get Started?</h2>
+
+            <form class="contact-form">
+
+                <input type="text" placeholder="Your Name" required>
+
+                <input type="email" placeholder="Email Address" required>
+
+                <input type="text" placeholder="Phone Number">
+
+                <textarea placeholder="Write your message..."></textarea>
+
+                <button type="submit">Send Message</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- MAP -->
+    <div class="map-container">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.086408998991!2d-122.41941568468163!3d37.77492977975968!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064d7d7f4df%3A0x4f7d3b8c0d24dd47!2sSan%20Francisco!5e0!3m2!1sen!2sus!4v1699999999999!5m2!1sen!2sus"
+            width="100%" 
+            height="400" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy">
+        </iframe>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 SkyLine Airways</p>
+</footer>
+
+</body>
+</html>
